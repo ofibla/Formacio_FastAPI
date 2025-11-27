@@ -20,7 +20,7 @@ services:
     ports:
       - "8008:8000"
     environment:
-      DATABASE_URL: mysql+pymysql://root:rootpassword@db:3306/fastapi_db
+      DATABASE_URL: mysql+pymysql://user:password@db:3306/fastapi_db
     depends_on:
       - db
     volumes:

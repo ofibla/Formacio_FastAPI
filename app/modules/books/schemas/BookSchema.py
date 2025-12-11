@@ -6,7 +6,7 @@ class BookBase(BaseModel):
     title: str = Field(..., min_length=3, max_length=120)
     author: str = Field(..., min_length=3, max_length=80)
     published_date: str = Field(..., pattern='\d{4}-\d{2}-\d{2}$')
-    price: float = Field(..., gt=0, le=999999.99)
+    price: float = Field(..., ge=0, le=999999.99)
 
     @field_validator('published_date', mode='before')
     def validate_published_date(cls, value):
